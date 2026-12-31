@@ -1,0 +1,19 @@
+---
+description: Rules for the ZK Rider app (React Native + Expo)
+alwaysApply: true
+---
+
+# ZK Rider app rules
+
+- Follow docs/RIDER_APP_BUILD_PLAN.md step by step. Do one step per request and stop for review after it.
+- React Native with Expo, Expo Router, TypeScript strict. Use the newest Expo SDK that the store version of Expo Go supports (check https://expo.dev/changelog first; SDK 58 at the time of writing).
+- Install Expo and React Native packages only with `npx expo install`. Run `npx expo-doctor` after every change to dependencies. It must pass.
+- The app must keep opening in Expo Go. Anything that needs native code outside Expo Go (background location, remote push) sits behind `isExpoGo` and runs only in the EAS development build.
+- No libraries that need custom native code unless the plan lists them. Ask before adding any library.
+- Colours, fonts, spacing and components come only from src/theme and src/ui, built to docs/design/DESIGN_SPEC.md. No inline hex colours.
+- Every screen matches its Figma frame (R1–R18). Read the frame with the Figma MCP or the PNG in docs/design/frames before building, and compare screenshots after (see design-fidelity.mdc).
+- Every write action goes through the offline queue with an idempotency key.
+- All text comes from packages/i18n in English and Urdu. Urdu is right to left.
+- Never store tokens in AsyncStorage. Use expo-secure-store.
+- Use the API's existing rider routes. List any missing endpoint under Questions instead of inventing one.
+- The API stays in the Zk backend project. This app talks to it over HTTP with `EXPO_PUBLIC_API_URL`.
