@@ -10,8 +10,15 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    /** The server's whole reply, for fields beyond the message (a reason, tries left). */
+    readonly body: unknown = null,
   ) {
     super(message);
+  }
+
+  /** A short code the server adds to some errors, such as WRONG_PIN or LOCKED. */
+  get reason(): string | null {
+    return typeof this.body === 'object' && this.body !== null && 'reason' in this.body && typeof this.body.reason === 'string' ? this.body.reason : null;
   }
 }
 
@@ -37,7 +44,7 @@ export async function request(
     }
   }
   if (!response.ok) {
-    throw new ApiError(messageOf(payload), response.status);
+    throw new ApiError(messageOf(payload), response.status, payload);
   }
   return payload;
 }
