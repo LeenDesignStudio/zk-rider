@@ -1,7 +1,5 @@
 import type { ExpoConfig } from 'expo/config';
 
-const brand = '#00803A';
-
 const config: ExpoConfig = {
   name: 'ZK Rider',
   slug: 'zk-rider',
@@ -22,7 +20,7 @@ const config: ExpoConfig = {
     package: 'pk.zkpremier.rider',
     adaptiveIcon: {
       foregroundImage: './assets/adaptive-icon.png',
-      backgroundColor: brand,
+      backgroundColor: '#FFFFFF',
     },
     permissions: [
       'ACCESS_COARSE_LOCATION',
@@ -40,7 +38,7 @@ const config: ExpoConfig = {
     [
       'expo-splash-screen',
       {
-        backgroundColor: brand,
+        backgroundColor: '#FFFFFF',
         image: './assets/splash-icon.png',
         imageWidth: 200,
         resizeMode: 'contain',

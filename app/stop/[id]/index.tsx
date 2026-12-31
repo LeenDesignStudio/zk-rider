@@ -1,5 +1,5 @@
 import { t, type MessageKey } from '@zk/i18n';
-import { Banner, Btn, Card, CheckRow, CodeBoxes, Empty, Grow, IconTile, Input, Link, RadioCard, Row, Segmented, Sheet, Stepper, Txt } from '@zk/mobile-ui';
+import { Banner, Btn, Card, CheckRow, CodeBoxes, Empty, IconTile, Input, Link, RadioCard, Row, Segmented, Sheet, Stepper, Txt } from '@zk/mobile-ui';
 import { useFocusEffect, useRouter, type Href } from 'expo-router';
 import { Camera, Check, Clock, PenLine, Phone, Route as RouteIcon } from 'lucide-react-native';
 import { useCallback, useEffect, useState } from 'react';
@@ -12,7 +12,7 @@ import { Page, SyncPill, Waiting } from '../../../src/frame';
 import { useLocale } from '../../../src/locale';
 import { useRun } from '../../../src/run';
 import { amountOf, clock, money, reasonName, say } from '../../../src/text';
-import { brand, line, muted, soft, success, white } from '../../../src/theme/tokens';
+import { brand, dark, line, muted, soft, success, tint, white } from '../../../src/theme/tokens';
 import { useStop } from '../../../src/useStop';
 
 export default function StopScreen() {
@@ -202,12 +202,10 @@ function PictureProof({ stop, draft }: { stop: Stop; draft: Draft }) {
           <Txt v="small" color={success}>{label}</Txt>
         </View>
       ) : (
-        <Row gap={10}>
-          <IconTile icon={photo ? Camera : PenLine} tone="brand" size={40} />
-          <Grow>
-            <Txt v="strong">{label}</Txt>
-          </Grow>
-        </Row>
+        <View style={{ minHeight: 120, borderRadius: 12, borderWidth: 1.5, borderStyle: 'dashed', borderColor: tint, backgroundColor: soft, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16 }}>
+          <IconTile icon={photo ? Camera : PenLine} tone="brand" size={44} round solid />
+          <Txt v="strong" color={dark} center>{label}</Txt>
+        </View>
       )}
     </Pressable>
   );

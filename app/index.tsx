@@ -1,19 +1,17 @@
 import { t } from '@zk/i18n';
-import { Banner, Btn, Card, CodeBoxes, Input, Link, Row, Scaffold, Txt } from '@zk/mobile-ui';
+import { Banner, Btn, CodeBoxes, Input, Link, Row, Scaffold, Txt } from '@zk/mobile-ui';
 import { useRouter, type Href } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { Lock } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View } from 'react-native';
 import { ApiError, isSession, request } from '../src/api';
 import { phoneDetails } from '../src/device';
 import { useLocale } from '../src/locale';
-import { LogoTile } from '../src/logo';
 import { deviceId, readSession, saveSession } from '../src/session';
+import { SignInHero } from '../src/signin-hero';
 import { deviceStore } from '../src/store';
 import { say } from '../src/text';
-import { heroMuted, heroTrack, ink, page, warning, warningInk, warningSoft, white } from '../src/theme/tokens';
+import { warning, warningInk, warningSoft, white } from '../src/theme/tokens';
 
 const PENDING = 'zk.rider.pending';
 
@@ -23,7 +21,6 @@ type Step = 'phone' | 'code' | 'pending';
 export default function SignInScreen() {
   const router = useRouter();
   const { locale, toggle } = useLocale();
-  const insets = useSafeAreaInsets();
   const [step, setStep] = useState<Step>('phone');
   const [phone, setPhone] = useState('');
   const [code, setCode] = useState('');
@@ -112,27 +109,16 @@ export default function SignInScreen() {
   return (
     <Scaffold
       locale={locale}
-      surface={page}
+      surface={white}
       flushHeader
       header={
-        <View style={{ backgroundColor: ink, paddingTop: insets.top + 18, paddingHorizontal: 20, paddingBottom: 28 }}>
-          <StatusBar style="light" />
-          <Row>
-            <LogoTile size={56} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Txt v="h2" color={white}>{t(locale, 'run.signin.title')}</Txt>
-              <Txt v="small" color={heroMuted}>{t(locale, 'run.signin.lead')}</Txt>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t(locale, 'run.language')}
-              onPress={toggle}
-              style={{ minHeight: 36, paddingHorizontal: 12, borderRadius: 99, backgroundColor: heroTrack, alignItems: 'center', justifyContent: 'center' }}
-            >
-              <Txt v="label" color={white}>{t(locale, 'run.language')}</Txt>
-            </Pressable>
-          </Row>
-        </View>
+        <SignInHero
+          title={t(locale, 'run.signin.title')}
+          lead={t(locale, 'run.signin.lead')}
+          welcome={t(locale, 'run.signin.welcome')}
+          language={t(locale, 'run.language')}
+          onLanguage={toggle}
+        />
       }
       footer={
         step === 'phone' ? (
@@ -144,7 +130,7 @@ export default function SignInScreen() {
         )
       }
     >
-      <Card style={{ gap: 16, padding: 18 }}>
+      <View style={{ gap: 16, paddingTop: 2 }}>
         <View style={{ gap: 6 }}>
           <Txt v="h1">{t(locale, step === 'pending' ? 'run.pending.title' : 'run.signin.heading')}</Txt>
           <Txt v="lead">
@@ -186,7 +172,7 @@ export default function SignInScreen() {
           </>
         ) : null}
         {message.length > 0 ? <Banner tone={step === 'pending' ? 'neutral' : 'danger'} text={message} /> : null}
-      </Card>
+      </View>
     </Scaffold>
   );
 }

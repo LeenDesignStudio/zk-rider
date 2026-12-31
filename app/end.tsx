@@ -1,5 +1,6 @@
 import { t, type MessageKey } from '@zk/i18n';
-import { Banner, Btn, Card, Chips, IconTile, Input, KeyValue, Picker, RadioCard, Row, Sheet, Txt, Grow } from '@zk/mobile-ui';
+import { Banner, Btn, Card, Chips, Input, KeyValue, Picker, RadioCard, Row, Sheet, Txt } from '@zk/mobile-ui';
+import { View } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import { Check, ChevronDown, Lock, RefreshCw } from 'lucide-react-native';
 import { useState } from 'react';
@@ -9,7 +10,7 @@ import { Page, Waiting } from '../src/frame';
 import { useLocale } from '../src/locale';
 import { useRun } from '../src/run';
 import { clock, dayLabel, duration, money, paisaOf, reasonName, rupeesText, say } from '../src/text';
-import { success, successSoft, warning } from '../src/theme/tokens';
+import { success, successSoft, warning, warningInk } from '../src/theme/tokens';
 import { stopTracking } from '../src/track';
 
 const REASONS = ['CUSTOMER_SHORT', 'NO_CHANGE', 'FUEL_OR_REPAIR', 'LOST', 'OTHER'] as const;
@@ -140,15 +141,15 @@ function SyncCard({ total }: { total: number }) {
   const clear = waiting === 0;
   return (
     <Card onPress={() => router.push('/sync' as Href)} label={t(locale, 'run.sync.title')} style={{ backgroundColor: clear ? successSoft : undefined, borderColor: clear ? successSoft : undefined }}>
-      <Row>
-        <IconTile icon={clear ? Check : RefreshCw} tone={clear ? 'success' : 'warning'} size={36} round />
-        <Grow>
-          <Txt v="strong">{clear ? t(locale, 'run.end.synced') : say(locale, 'run.end.waiting', { count: waiting })}</Txt>
-          <Txt v="caption">
-            {clear ? say(locale, 'run.end.syncedLead', { count: total, time: syncedAt ? clock(locale, syncedAt) : t(locale, 'run.none') }) : t(locale, 'run.end.waitingLead')}
-          </Txt>
-        </Grow>
-      </Row>
+      <View style={{ gap: 4 }}>
+        <Row gap={8}>
+          {clear ? <Check size={18} color={success} strokeWidth={2.5} /> : <RefreshCw size={18} color={warning} strokeWidth={2.5} />}
+          <Txt v="strong" color={clear ? success : warningInk}>{clear ? t(locale, 'run.end.synced') : say(locale, 'run.end.waiting', { count: waiting })}</Txt>
+        </Row>
+        <Txt v="caption">
+          {clear ? say(locale, 'run.end.syncedLead', { count: total, time: syncedAt ? clock(locale, syncedAt) : t(locale, 'run.none') }) : t(locale, 'run.end.waitingLead')}
+        </Txt>
+      </View>
     </Card>
   );
 }

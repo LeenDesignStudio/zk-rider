@@ -17,6 +17,9 @@ export const warning = '#B45309';
 export const warningSoft = '#FEF3C7';
 export const warningLine = '#F0D48A';
 export const warningInk = '#7C3A06';
+/** The peach "short on stock" card on the load-out frame. */
+export const orangeSoft = '#FFF7ED';
+export const orangeLine = '#FBD9B4';
 export const danger = '#991B1B';
 export const dangerSoft = '#FEE2E2';
 export const cashMuted = '#B8D4C4';

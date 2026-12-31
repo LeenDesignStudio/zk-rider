@@ -45,9 +45,19 @@ export function slotName(locale: Locale, slot: string): string {
   return t(locale, slot === 'EVENING' ? 'run.evening' : 'run.morning');
 }
 
-/** 2 × 1L */
+/** 1L → 1 L, 0.5L or 500ml → ½ L, as on the design; other units as written. */
+export function unitText(unit: string): string {
+  const compact = unit.replace(/\s/g, '').toLowerCase();
+  if (compact === '0.5l' || compact === '500ml') {
+    return '½ L';
+  }
+  const litres = /^(\d+(?:\.\d+)?)l$/.exec(compact);
+  return litres ? `${litres[1]} L` : unit;
+}
+
+/** 2 × 1 L */
 export function amountOf(qty: number, unit: string): string {
-  return `${qty} × ${unit}`;
+  return `${qty} × ${unitText(unit)}`;
 }
 
 export function duration(locale: Locale, minutes: number): string {

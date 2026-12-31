@@ -9,8 +9,8 @@ import { currentRoute, type LoadLine, type Route } from '../src/day';
 import { Page, SyncPill, Waiting } from '../src/frame';
 import { useLocale } from '../src/locale';
 import { useRun } from '../src/run';
-import { say, slotName } from '../src/text';
-import { brand, edge, warning, warningLine, warningSoft, white } from '../src/theme/tokens';
+import { say, slotName, unitText } from '../src/text';
+import { brand, edge, orangeLine, orangeSoft, warning, warningInk, white } from '../src/theme/tokens';
 
 export default function LoadScreen() {
   const { locale } = useLocale();
@@ -88,12 +88,12 @@ function LoadForm({ route, tabs }: { route: Route; tabs: ReactNode }) {
         />
       ))}
       {route.loaded ? null : (
-        <Card style={{ gap: 10, backgroundColor: warningSoft, borderColor: warningLine }}>
+        <Card style={{ gap: 10, backgroundColor: orangeSoft, borderColor: orangeLine }}>
           <Row gap={8}>
             <Package size={18} color={warning} strokeWidth={2} />
-            <Txt v="strong">{t(locale, 'run.load.short')}</Txt>
+            <Txt v="strong" color={warningInk}>{t(locale, 'run.load.short')}</Txt>
           </Row>
-          <Txt v="small">{t(locale, short ? 'run.load.shortOn' : 'run.load.shortLead')}</Txt>
+          <Txt v="small" color={warning}>{t(locale, short ? 'run.load.shortOn' : 'run.load.shortLead')}</Txt>
           <View style={{ alignItems: 'flex-start' }}>
             <Btn
               small
@@ -122,7 +122,7 @@ function LoadRow({ line, qty, checked, done, editing, onToggle, onChange }: {
   onChange: (qty: number) => void;
 }) {
   const { locale } = useLocale();
-  const name = `${line.name} ${line.unit}`;
+  const name = `${line.name} ${unitText(line.unit)}`;
   return (
     <Card style={{ padding: 0, gap: 0, borderRadius: 12, borderColor: checked ? brand : undefined }}>
       <Pressable
